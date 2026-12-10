@@ -53,10 +53,14 @@ published on GitHub — nothing is rebuilt there. Linux and macOS are
 supported; Windows is not.
 
 ```sh
-cosign verify-blob --key <public-key> --signature SHA256SUMS.sig \
+cosign verify-blob --key cosign.pub --signature SHA256SUMS.sig \
   --insecure-ignore-tlog=true SHA256SUMS
 sha256sum -c SHA256SUMS
 ```
+
+[`cosign.pub`](cosign.pub) is the public half of the signing key, which lives
+in AWS KMS (P-384 since 2026-12; releases before that verify with the
+`cosign.pub` of devops/images/yasrt at their time, P-256).
 
 **Go.**
 

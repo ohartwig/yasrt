@@ -1,5 +1,47 @@
 # Changelog
 
+## [1.14.10](https://git.ole-hartwig.eu/yasrt/cli/compare/v1.14.9...v1.14.10) (2026-12-10)
+
+### :bug: Fixes
+
+* **release:** sign-artifact@4, the major that can sign with P-384 ([b2ddb6c](https://git.ole-hartwig.eu/yasrt/cli/commit/b2ddb6cf3979ecb6264c882d862509344d2e202a))
+* **release:** publish cosign.pub, the P-384 signing key ([cf62feb](https://git.ole-hartwig.eu/yasrt/cli/commit/cf62febe37f5e96852b23906375cb5e6b69d77cd))
+* **deps:** update dependency registry.ole-hartwig.eu/devops/images/golang to v1.27.5 ([4c00682](https://git.ole-hartwig.eu/yasrt/cli/commit/4c006821dae0ef7136fdd8d6e3afc49906c6a77d))
+
+### :repeat: Continuous Integrations
+
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to 0df3c0d ([0f650bd](https://git.ole-hartwig.eu/yasrt/cli/commit/0f650bd853bbea809da625f8fd4afb98813c472f))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to 0302ad7 ([7bd2ffe](https://git.ole-hartwig.eu/yasrt/cli/commit/7bd2ffe9965085565dcbee98d4c2ab5ee616e514))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to b32a0cd ([3343859](https://git.ole-hartwig.eu/yasrt/cli/commit/33438596990b1ee1db4356da473433aea4fadfcc))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to 81c3324 ([62daf88](https://git.ole-hartwig.eu/yasrt/cli/commit/62daf886161db7e5452115044a6f266675f205eb))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to 8c5e27b ([6987cf9](https://git.ole-hartwig.eu/yasrt/cli/commit/6987cf98b12b159e59091cfcb30c59333b38987d))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to eab6ac3 ([8633c73](https://git.ole-hartwig.eu/yasrt/cli/commit/8633c73bb211fb93c5d40104e7dc37b46c5ca8f7))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to 7a9260d ([8909a0e](https://git.ole-hartwig.eu/yasrt/cli/commit/8909a0e0b3f08d0c2af5da6b36f360af0e6988fe))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to 63445ba ([1e93c90](https://git.ole-hartwig.eu/yasrt/cli/commit/1e93c906a8ae98dca550768a0f6cc3812243da4c))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to c54cf08 ([38db0a4](https://git.ole-hartwig.eu/yasrt/cli/commit/38db0a43aaa54f867cd7c9f0eab3ae89583b589f))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to 48e5b05 ([c107729](https://git.ole-hartwig.eu/yasrt/cli/commit/c107729af52c3108022a580f35de6d394ca55c87))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to 4bacb01 ([9d589c5](https://git.ole-hartwig.eu/yasrt/cli/commit/9d589c567611fef825fa5b67d870bb2f2f47b874))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to d954ec8 ([6f60719](https://git.ole-hartwig.eu/yasrt/cli/commit/6f60719c127ec59b49b1f783a5c5948b95b1e7e7))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to 9f9d880 ([e043514](https://git.ole-hartwig.eu/yasrt/cli/commit/e04351468b62b9e970e692706eaaadf64f10eba9))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to 47ec8ca ([7f8ebd6](https://git.ole-hartwig.eu/yasrt/cli/commit/7f8ebd60b281d35d31a6a28c0d9a2fbd358e4bc6))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to 0dee712 ([64ccee7](https://git.ole-hartwig.eu/yasrt/cli/commit/64ccee7e9d83da455d61854f1409b02b80d64a50))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to aeded18 ([5204b62](https://git.ole-hartwig.eu/yasrt/cli/commit/5204b62771736d5636942ec36188577f8114081c))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to 3e9d9f6 ([829cfc5](https://git.ole-hartwig.eu/yasrt/cli/commit/829cfc533a9127398d1fbfe0a72a3541c00181cb))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to cf98976 ([c2b9b7c](https://git.ole-hartwig.eu/yasrt/cli/commit/c2b9b7c9905a0a8495d2ea4f173f48e5b882bb4b))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to 7877376 ([67f040a](https://git.ole-hartwig.eu/yasrt/cli/commit/67f040a7a80b48f031965d8916576e1234d25b6d))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to 1edac8f ([9cace5b](https://git.ole-hartwig.eu/yasrt/cli/commit/9cace5b8d220b1f3bd040f0d7e4daffca4b7d565))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to 6b2c987 ([d8d3618](https://git.ole-hartwig.eu/yasrt/cli/commit/d8d3618b96e709fcbd9645801575d0e74e2e16fc))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to df7b3cd ([72a5236](https://git.ole-hartwig.eu/yasrt/cli/commit/72a5236107fc0d6a98d989d1324e31d2ce772d4a))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to 612ce7c ([5be845b](https://git.ole-hartwig.eu/yasrt/cli/commit/5be845b9c9df93b4e53420032723d0c9b330fb57))
+
+### :repeat: Chores
+
+* **deps:** update dependency github.com/golangci/golangci-lint/v2 to v2.16.0 ([fb8349d](https://git.ole-hartwig.eu/yasrt/cli/commit/fb8349d8efea99a4e069a9dcd703d428348f84e3))
+* **deps:** update dependency registry.ole-hartwig.eu/devops/images/franken-php/ci to v3.4.18-8.5 ([b32ff2f](https://git.ole-hartwig.eu/yasrt/cli/commit/b32ff2f6bd8cd649e25ae400085a92da954eed09))
+* **deps:** update lefthook hook images ([0ba0983](https://git.ole-hartwig.eu/yasrt/cli/commit/0ba09835a81cc815a76b05247c2bda0edba104f1))
+* **deps:** update dependency registry.ole-hartwig.eu/devops/images/franken-php/ci to v3.3.66-8.5 ([094fd45](https://git.ole-hartwig.eu/yasrt/cli/commit/094fd456f1d0abc6866a7bc2f85402d7b9e5c369))
+* **deps:** update lefthook hook images ([f1ecaad](https://git.ole-hartwig.eu/yasrt/cli/commit/f1ecaad983e75cb8de2070242793384c56c0d03a))
+
 ## [1.14.9](https://git.ole-hartwig.eu/yasrt/cli/compare/v1.14.8...v1.14.9) (2026-11-23)
 
 ### :bug: Fixes

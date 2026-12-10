@@ -72,7 +72,7 @@ include:
   # route to the key would be a second way to use it wrongly. The job exists
   # on every push to main and gates on the release decision in its script,
   # like every other job of the handshake -- rules: cannot see .release.env.
-  - component: ${CI_SERVER_HOST}/devops/ci-cd-components/build-provenance/sign-artifact@2
+  - component: ${CI_SERVER_HOST}/devops/ci-cd-components/build-provenance/sign-artifact@4
     inputs:
       stage: build
       artifact-file: dist/SHA256SUMS

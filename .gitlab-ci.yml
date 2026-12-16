@@ -91,20 +91,17 @@ include:
   # made in this pipeline is mirrored in the same one; a push made with the
   # job token starts no pipeline, so nothing runs twice.
   #
-  # GITHUB_MIRROR_TOKEN is a fine-grained token with contents:write on the
-  # mirror repository -- the one stored secret this repository has, and it is
-  # about publishing the project, not about releasing it.
+  # The push token is a GitHub App installation token minted per job by
+  # OpenBao (token-source openbao); nothing is stored in GitLab.
   - component: ${CI_SERVER_HOST}/devops/ci-cd-components/extension-clean-export/github-mirror@1
     inputs:
       stage: .post
       mirror-target: 'ohartwig/yasrt'
-      mirror-token-var: 'GITHUB_MIRROR_TOKEN'
+      token-source: openbao
       strip-paths: ['CLAUDE.md', '.gitsigners', '.gitsigners.d', '.gitlab', 'renovate.json', '.mise.toml', 'lefthook.yml']
       keep-tags: 'v*'
       prune: 'true'
       rules-config:
-        - if: $GITHUB_MIRROR_TOKEN == null
-          when: never
         - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
 
   # The GitHub release, with the binaries this pipeline built and the
@@ -118,7 +115,7 @@ include:
     inputs:
       stage: .post
       release-target: 'ohartwig/yasrt'
-      release-token-var: 'GITHUB_MIRROR_TOKEN'
+      token-source: openbao
       release-tag: 'v${RELEASE_VERSION}'
       assets: ['dist/yasrt-*', 'dist/SHA256SUMS', 'dist/SHA256SUMS.sig']
       notes-from-report: 'release-report.json'
@@ -130,8 +127,6 @@ include:
         - job: sign:artifact:dist/SHA256SUMS
           optional: true
       rules-config:
-        - if: $GITHUB_MIRROR_TOKEN == null
-          when: never
         - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
       additional-script-begin: '[ "$RELEASE_STATUS" = "release" ] || { echo "skip: ${RELEASE_STATUS:-unknown}"; exit 0; }'
 

@@ -264,7 +264,7 @@ upload:package-registry:
   # S3mail's release jobs already use this one. 8.21 is the rolling curl stream
   # tag, the same shape as devops/images/golang:1.27.
   # renovate: datasource=docker depName=registry.ole-hartwig.eu/devops/images/curl
-  image: registry.ole-hartwig.eu/devops/images/curl:8.21@sha256:77c274635454bc8876b1da7a31589024939c855e98e9af55c31973820bafd3c8
+  image: registry.ole-hartwig.eu/devops/images/curl:8.21@sha256:f0d677afc6ff56addaacd285a70c3c0344e0495d4157109da03a14e0ba4e65f1
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
   variables:

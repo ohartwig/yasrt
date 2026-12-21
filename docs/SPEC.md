@@ -450,7 +450,7 @@ Rationale for the order: steps 3–5 are individually idempotent; a re-run after
 
 Three independent safeguards:
 
-1. **Transport:** pushes with `CI_JOB_TOKEN` do not trigger pipelines in GitLab. This is the primary guard and needs no configuration.
+1. **Transport:** pushes with `CI_JOB_TOKEN` do not trigger pipelines in GitLab. This is the primary guard and needs no configuration. A push with a push token (section 7) would, so tag and release commit are then pushed with the options `ci.no_pipeline` and `ci.skip`. GitLab honours the first only with the feature flag `ci_no_pipeline_push_option`; without it the second leaves a pipeline with the status `skipped` and no running jobs.
 2. **Analysis:** our own `chore(release): x.y.z` commit produces no bump — recognised by type *and* scope, so a `feat(release)` still counts. Cannot be disabled (the tool enforces it in the rule evaluation, not through `ignore.scopes`).
 3. **Path:** `CHANGELOG.md` is a `non_release_path` in every `product` derivation.
 
@@ -471,13 +471,26 @@ Consequence for `rules:`: GitLab evaluates `rules` at pipeline creation, **befor
 | Follow-up trigger | Pipeline Trigger API, header `JOB-TOKEN` | target project has the source project/group on its job token allowlist |
 | Commit and tag signature | `GPG_SEM_REL_B64` (optional), **OpenPGP or OpenSSH** | the only remaining long-lived secret; `sign: auto` degrades to unsigned without a key and says so in a warning-level line (`UNSIGNED RELEASE`) and on stderr after the release. The format is detected from the key material, not configured |
 
-**No** PATs, project or group access tokens. `yasrt check` verifies the push setting by test-pushing a dummy ref (`refs/yasrt/check`, deleted immediately) and reports missing permissions before the first real release.
+**Push token (optional, GitLab).** With `YASRT_OPENBAO_PUSH_TOKEN_PATH` set, `yasrt release` logs in to OpenBao with the job's ID token and reads a short-lived project access token (scope `api`, role Maintainer). It pushes the tag and the release commit and writes the release and its links; GitLab checks the protected tag for those API calls too. Uploads and triggers keep using `CI_JOB_TOKEN`.
+
+| Variable | Meaning |
+|---|---|
+| `YASRT_OPENBAO_ADDR` | address of OpenBao or Vault |
+| `YASRT_OPENBAO_AUTH_MOUNT` | JWT auth mount, default `jwt` |
+| `YASRT_OPENBAO_ROLE` | role to log in with |
+| `YASRT_OPENBAO_ID_TOKEN` | the job's ID token (`id_tokens:`) |
+| `YASRT_OPENBAO_PUSH_TOKEN_PATH` | path to read; its data holds the field `token` |
+| `YASRT_PUSH_TOKEN` | the token itself, for a setup without OpenBao |
+
+The log always says which token pushes. If OpenBao refuses (HTTP 4xx: no role for this project), yasrt logs `FALLBACK` and uses the CI token. If OpenBao cannot be reached, the release stops before the first write. The push then belongs to a project bot, so every tag names the person or bot behind it in its message: `Released-by:` (the login that started the pipeline) and `Pipeline:`.
+
+**No** long-lived PATs, project or group access tokens. `yasrt check` verifies the push setting by test-pushing a dummy ref (`refs/yasrt/check`, deleted immediately) and reports missing permissions before the first real release.
 
 **Signing formats.** The variable may hold either an armoured OpenPGP private key or an OpenSSH private key, base64-encoded (raw armour is accepted too). yasrt detects which from the material: an OpenSSH key sets `gpg.format=ssh` and points `user.signingkey` at a 0600 file that is removed when the run ends; an OpenPGP key is imported into the job's keyring. Both paths are covered by tests that generate real keys and verify the resulting objects with `git verify-tag` and `git verify-commit`.
 
 SSH is the format with a future here: all three forges verify SSH signatures, and an organisation that already trusts SSH keys for human commits needs no second key type. The roadmap remains a short-lived key from Vault via OIDC. Sigstore commit signatures are not verified by GitLab and are therefore not a target.
 
-**Who may release — the authority invariant.** A `CI_JOB_TOKEN` push acts as *the user who triggered the pipeline*, and on the default branch that is whoever merged. The tag push therefore succeeds exactly when:
+**Who may release — the authority invariant.** It holds for releases without a push token. A `CI_JOB_TOKEN` push acts as *the user who triggered the pipeline*, and on the default branch that is whoever merged. The tag push therefore succeeds exactly when:
 
 > the weakest role allowed to **merge into the default branch** is also allowed to **create tags matching `tag_format`**.
 

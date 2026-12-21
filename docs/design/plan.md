@@ -240,7 +240,11 @@ P3–P4 and buy a week of calendar time.
 
 ## 6. Risks
 
-**R1 — Protected tags versus the job token.** *(partially answered, still blocks P8)*
+**R1 — Protected tags versus the job token.** *(answered on 2026-12-21)*
+
+*Answer:* a job-token push by a Developer who merged is refused ("You are not allowed to create
+this tag as it is protected"). The release therefore pushes with a project access token read from
+OpenBao per job where one is configured (SPEC section 7); the notes below are the way there.
 
 *Evidence, 2026-09-11:* on `yasrt/cli` the job token **did** push an annotated tag to a
 `*` protected-tag rule set to Maintainer, with `ci_push_repository_for_job_token_allowed`

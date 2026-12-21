@@ -296,6 +296,11 @@ list. The signing key is the sole optional long-lived secret. Both are masked
 in every log line, in error messages and in the run report. Report
 vulnerabilities as described in [SECURITY.md](SECURITY.md).
 
+On GitLab the job's token acts as whoever merged, so that person must be
+allowed to create the protected tag. Where they are not, let yasrt read a
+short-lived project access token from OpenBao or Vault with the job's ID token
+and push with that; see section 7 of [docs/SPEC.md](docs/SPEC.md).
+
 ## Develop
 
 ```sh

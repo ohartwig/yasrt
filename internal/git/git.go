@@ -50,6 +50,8 @@ type Repo struct {
 	// extraEnv is added to every git command -- for GNUPGHOME, so that git's
 	// own gpg child looks in the same private keyring this run imported into.
 	extraEnv []string
+
+	pushOptions []string
 }
 
 // SetEnv adds a variable to the environment of every following git command.
@@ -364,10 +366,17 @@ func (r *Repo) DeleteLocalTag(name string) error {
 	return err
 }
 
+// SetPushOptions sends options with every following push (git push -o).
+func (r *Repo) SetPushOptions(options ...string) { r.pushOptions = options }
+
 // Push sends refspecs to a remote.
 func (r *Repo) Push(remote string, refspecs ...string) error {
-	args := append([]string{"push", remote}, refspecs...)
-	_, err := r.run(args...)
+	args := []string{"push"}
+	for _, o := range r.pushOptions {
+		args = append(args, "-o", o)
+	}
+	args = append(args, remote)
+	_, err := r.run(append(args, refspecs...)...)
 	return err
 }
 

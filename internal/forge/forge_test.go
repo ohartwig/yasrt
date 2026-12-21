@@ -572,3 +572,58 @@ func TestCreateReleaseReadsBackAfterAnAmbiguousFailure(t *testing.T) {
 		})
 	}
 }
+
+// GitLab checks the protected tag when the release is created and when a link
+// is added to it, so both go out with the push token. A trigger accepts no
+// access token, and an upload needs none.
+func TestGitLabPushTokenWritesTheReleaseOnly(t *testing.T) {
+	seen := map[string]string{}
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		kind := r.URL.Path[strings.LastIndex(r.URL.Path, "/")+1:]
+		if strings.Contains(r.URL.Path, "/packages/generic/") {
+			kind = "upload"
+		}
+		seen[r.Method+" "+kind] = r.Header.Get("JOB-TOKEN") + "|" + r.Header.Get("PRIVATE-TOKEN")
+		if kind == "pipeline" {
+			b, _ := io.ReadAll(r.Body)
+			seen["trigger body"] = string(b)
+		}
+		io.WriteString(w, `{}`)
+	}))
+	t.Cleanup(srv.Close)
+	c, _, err := forge.New(forge.Environment{Kind: forge.GitLab, APIURL: srv.URL, Repo: "42",
+		Token: "job", PushToken: "project"}, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx := t.Context()
+	if _, err := c.CreateRelease(ctx, "1.0.0", "1.0.0", "notes"); err != nil {
+		t.Fatal(err)
+	}
+	if err := c.AddLinks(ctx, "1.0.0", []forge.Link{{Name: "a", URL: "https://x"}}); err != nil {
+		t.Fatal(err)
+	}
+	file := filepath.Join(t.TempDir(), "a")
+	if err := os.WriteFile(file, []byte("x"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.UploadAsset(ctx, nil, forge.Upload{Name: "a", Path: file, Version: "1.0.0"}); err != nil {
+		t.Fatal(err)
+	}
+	tr := c.(interface {
+		TriggerPipeline(context.Context, string, string, map[string]string, string) (string, error)
+	})
+	if _, err := tr.TriggerPipeline(ctx, "7", "main", nil, ""); err != nil {
+		t.Fatal(err)
+	}
+	for k, want := range map[string]string{
+		"POST releases": "|project", "POST links": "|project", "PUT upload": "job|",
+	} {
+		if seen[k] != want {
+			t.Errorf("%s used %q, want %q", k, seen[k], want)
+		}
+	}
+	if !strings.Contains(seen["trigger body"], `"token":"job"`) {
+		t.Errorf("trigger body = %s", seen["trigger body"])
+	}
+}

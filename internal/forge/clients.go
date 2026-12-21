@@ -209,14 +209,22 @@ func notFound(err error) bool {
 
 type gitlabClient struct {
 	rest rest
-	repo string
+	// release writes the release and its links. GitLab asks for the right to
+	// create the protected tag there too, although the tag already exists.
+	release rest
+	repo    string
 }
 
 func newGitLab(e Environment) Client {
-	return &gitlabClient{
+	c := &gitlabClient{
 		rest: rest{apiURL: e.APIURL, authKey: "JOB-TOKEN", authVal: e.Token, accept: "application/json"},
 		repo: e.Repo,
 	}
+	c.release = c.rest
+	if e.PushToken != "" {
+		c.release.authKey, c.release.authVal = "PRIVATE-TOKEN", e.PushToken
+	}
+	return c
 }
 
 func (c *gitlabClient) Kind() Kind          { return GitLab }
@@ -257,7 +265,7 @@ func (c *gitlabClient) CreateRelease(ctx context.Context, tag, name, body string
 	}{tag, name, body}
 	var out glRelease
 	exists := func(ctx context.Context) (bool, error) { _, ok, err := c.GetRelease(ctx, tag); return ok, err }
-	err := c.rest.doWithCheck(ctx, http.MethodPost, c.path("releases"), req, &out, exists)
+	err := c.release.doWithCheck(ctx, http.MethodPost, c.path("releases"), req, &out, exists)
 	if errors.Is(err, errAlreadySettled) {
 		rel, _, getErr := c.GetRelease(ctx, tag)
 		return rel, getErr
@@ -277,7 +285,7 @@ func (c *gitlabClient) AddLinks(ctx context.Context, tag string, links []Link) e
 			LinkType string `json:"link_type,omitzero"`
 		}{l.Name, l.URL, l.LinkType}
 		p := c.path("releases/" + url.PathEscape(tag) + "/assets/links")
-		if err := c.rest.do(ctx, http.MethodPost, p, req, nil); err != nil {
+		if err := c.release.do(ctx, http.MethodPost, p, req, nil); err != nil {
 			errs = append(errs, fmt.Errorf("link %q: %w", l.Name, err))
 		}
 	}

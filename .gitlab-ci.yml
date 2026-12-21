@@ -35,6 +35,11 @@ variables:
 include:
   - component: ${CI_SERVER_HOST}/devops/ci-cd-components/composed-default-pipelines/go@2
     inputs:
+      # Tier A (engineering/security/component-security-reviews.md): sast:semgrep,
+      # deps:audit and config:scan fail the pipeline on a HIGH or CRITICAL finding
+      # instead of warning (I-804). Accepted findings go into
+      # security-scanning-allowlist.json, each with a reason and an expiry date.
+      security-scanning-blocking: 'true'
       working-directory: .
       go-image: $GO_IMAGE
       test-args: "-race -coverprofile=coverage.out ./..."

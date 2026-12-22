@@ -4,6 +4,7 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"encoding/json/v2"
 	"flag"
@@ -143,7 +144,7 @@ func cmdCheck(args []string) error {
 	// probed", never "fine".
 	switch {
 	case env.Kind != forge.GitLab && env.Kind != "":
-		add("release authority", true, false, fmt.Sprintf(
+		add(releaseAuthority, true, false, fmt.Sprintf(
 			"not probed on %s: check by hand that the workflow token may create tags matching %s "+
 				"(GitHub: a ruleset or tag protection that admits GITHUB_TOKEN with contents: write; "+
 				"Forgejo: tag protection that admits the token's user)", env.Kind, cfgTagFormat(cfg)))
@@ -152,14 +153,28 @@ func cmdCheck(args []string) error {
 			gitlabprobe.New(env.APIURL, env.Repo, token), cfg,
 			firstNonEmptyStr(env.DefaultBranch, "main")))
 	default:
-		add("release authority", true, false,
+		add(releaseAuthority, true, false,
 			"not probed; needs CI_API_V4_URL, CI_PROJECT_ID and CI_JOB_TOKEN")
+	}
+
+	// With a push token of its own the release no longer depends on who
+	// merged, so the comparison above is information, not a verdict.
+	push, pushErr := pushToken(context.Background(), forge.OSGetenv, log)
+	if pushErr != nil {
+		add("push token", false, true, pushErr.Error())
+	} else if push != "" {
+		add("push token", true, false, "tag, release commit and release are written with the project's own token")
+		for i := range out {
+			if out[i].Name == releaseAuthority {
+				out[i].Fatal = false
+			}
+		}
 	}
 
 	// Push permission. This is the one probe that writes, so it is opt-in: the
 	// rest of `check` is safe to run anywhere.
 	if probePush {
-		out = append(out, probePushPermission(repo, remote, env.Kind, token))
+		out = append(out, probePushPermission(repo, remote, env.Kind, cmp.Or(push, token)))
 	} else {
 		add("push permission", true, false,
 			"not probed; re-run with --push to prove the token may push tags and branches")
@@ -206,6 +221,9 @@ func probePushPermission(repo *git.Repo, remote string, kind forge.Kind, token s
 		Detail: "the token may push; note that protected-tag creation is a separate permission"}
 }
 
+// releaseAuthority names the check below in the report.
+const releaseAuthority = "release authority"
+
 // probeReleaseAuthority compares who may merge into the default branch with who
 // may create the release tag.
 //
@@ -218,7 +236,7 @@ func probePushPermission(repo *git.Repo, remote string, kind forge.Kind, token s
 // than yasrt being at fault.
 func probeReleaseAuthority(c *gitlabprobe.Client, cfg *config.Config, defaultBranch string) checkResult {
 	ctx := context.Background()
-	const name = "release authority"
+	const name = releaseAuthority
 
 	branches, err := c.ListProtectedBranches(ctx)
 	if err != nil {

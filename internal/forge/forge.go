@@ -170,3 +170,15 @@ func PushCredential(k Kind, token string) (user, password string) {
 		return "gitlab-ci-token", token
 	}
 }
+
+// SkipPipeline returns the push options that keep a push from starting a
+// pipeline. A push with the job token starts none by itself; one with a
+// project access token does, for the tag and again for the release commit.
+// ci.no_pipeline creates nothing at all but sits behind a feature flag on
+// GitLab; where it is off, ci.skip leaves a pipeline marked "skipped".
+func SkipPipeline(k Kind) []string {
+	if k == GitLab {
+		return []string{"ci.no_pipeline", "ci.skip"}
+	}
+	return nil
+}

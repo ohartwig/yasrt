@@ -129,7 +129,10 @@ type Options struct {
 
 	Remote    string // default "origin"
 	Branch    string // branch to push the release commit to; default: current
-	Token     string // CI token, injected into the push URL
+	Token     string // CI token, presented when pushing
+	PushToken string // pushes tag and release commit instead of Token
+	Actor     string // who started the pipeline, named in the tag
+	Pipeline  string // address of the pipeline, named in the tag
 	GPGKeyB64 string // optional signing key
 
 	// OnTagConflict decides between failing and renumbering when the tag is
@@ -237,6 +240,23 @@ func (r *Report) failedStep() string {
 	return ""
 }
 
+// tagMessage names the release and, as trailers, who caused it: the tag's
+// tagger is the release identity and, with a push token, the push belongs to
+// a project bot, so neither says who merged.
+func tagMessage(tag string, o *Options) string {
+	var trailers []string
+	if o.Actor != "" {
+		trailers = append(trailers, "Released-by: "+o.Actor)
+	}
+	if o.Pipeline != "" {
+		trailers = append(trailers, "Pipeline: "+o.Pipeline)
+	}
+	if len(trailers) == 0 {
+		return tag
+	}
+	return tag + "\n\n" + strings.Join(trailers, "\n")
+}
+
 func run(ctx context.Context, o *Options, log *slog.Logger) (*Report, error) {
 	res, cfg, repo := o.Result, o.Config, o.Repo
 	rep := &Report{Version: res.Version.String(), Tag: res.Tag, TagSHA: res.Commit}
@@ -244,8 +264,10 @@ func run(ctx context.Context, o *Options, log *slog.Logger) (*Report, error) {
 	if !res.Releasing() {
 		return rep, fmt.Errorf("%w (status: %s)", ErrNotReleasing, res.Status)
 	}
-	if o.Token != "" {
-		repo.AddSecret(o.Token)
+	for _, secret := range []string{o.Token, o.PushToken} {
+		if secret != "" {
+			repo.AddSecret(secret)
+		}
 	}
 
 	// Idempotency anchor first: what the remote already knows about this tag
@@ -395,7 +417,7 @@ func run(ctx context.Context, o *Options, log *slog.Logger) (*Report, error) {
 		rep.Steps = append(rep.Steps, Step{Name: "changelog", Status: StepSkipped, Detail: "release_commit disabled"})
 	}
 
-	pushURL, err := pushURL(repo, o.remote(), o.Token, o.forgeKind())
+	pushURL, err := pushURL(repo, o)
 	if err != nil {
 		return rep, err
 	}
@@ -412,7 +434,7 @@ func run(ctx context.Context, o *Options, log *slog.Logger) (*Report, error) {
 				return rep, err
 			}
 		}
-		msg := res.Tag
+		msg := tagMessage(res.Tag, o)
 		if err := repo.CreateAnnotatedTag(res.Tag, msg, res.Commit, sign); err != nil {
 			rep.Steps = append(rep.Steps, Step{Name: "tag", Status: StepFailed, Detail: err.Error()})
 			return rep, err

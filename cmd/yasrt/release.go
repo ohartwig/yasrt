@@ -87,6 +87,15 @@ func cmdRelease(args []string) error {
 		return err
 	}
 
+	// Only for a release that will be written: a token nobody uses is one too
+	// many.
+	if res.Releasing() && !dryRun {
+		if env.PushToken, err = pushToken(context.Background(), forge.OSGetenv, log); err != nil {
+			return err
+		}
+		log = common.logger(token, env.PushToken, os.Getenv(gpgVar))
+	}
+
 	client, env, err := forge.New(env, forgeKind)
 	if err != nil {
 		log.Warn("no forge credentials in the environment; skipping the publishing steps", "err", err)
@@ -105,6 +114,9 @@ func cmdRelease(args []string) error {
 		Remote:    remote,
 		Branch:    branch,
 		Token:     token,
+		PushToken: env.PushToken,
+		Actor:     env.Actor,
+		Pipeline:  env.PipelineURL,
 		GPGKeyB64: os.Getenv(gpgVar),
 		DryRun:    dryRun,
 		Log:       log,

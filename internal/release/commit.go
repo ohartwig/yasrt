@@ -4,6 +4,7 @@
 package release
 
 import (
+	"cmp"
 	"fmt"
 	"log/slog"
 	"strings"
@@ -35,7 +36,7 @@ func commitChangelog(repo *git.Repo, cfg *config.Config, res *analyze.Result, o 
 			return StepFailed, err.Error(), "", err
 		}
 	}
-	pushURL, err := pushURL(repo, o.remote(), o.Token, o.forgeKind())
+	pushURL, err := pushURL(repo, &o)
 	if err != nil {
 		return StepFailed, err.Error(), "", err
 	}
@@ -137,10 +138,13 @@ func parseAuthor(a string) (name, email string) {
 // the token registered as a git credential instead. A token in the URL is a
 // token in the argument list, which every process in the container can read;
 // the credential helper hands it over through the environment.
-func pushURL(repo *git.Repo, remote, token string, kind forge.Kind) (string, error) {
-	raw, err := repo.RemoteURL(remote)
+func pushURL(repo *git.Repo, o *Options) (string, error) {
+	raw, err := repo.RemoteURL(o.remote())
 	if err != nil {
 		return "", err
+	}
+	if o.PushToken != "" {
+		repo.SetPushOptions(forge.SkipPipeline(o.forgeKind())...)
 	}
 	if !strings.HasPrefix(raw, "https://") {
 		return raw, nil
@@ -152,8 +156,8 @@ func pushURL(repo *git.Repo, remote, token string, kind forge.Kind) (string, err
 		repo.AddSecret(rest[:i])
 		rest = rest[i+1:]
 	}
-	if token != "" {
-		repo.UseCredential(forge.PushCredential(kind, token))
+	if token := cmp.Or(o.PushToken, o.Token); token != "" {
+		repo.UseCredential(forge.PushCredential(o.forgeKind(), token))
 	}
 	return "https://" + rest, nil
 }

@@ -303,6 +303,17 @@ version:
 # build:binaries here rather than `build`.
 release:
   needs: [version, build:binaries, upload:package-registry]
+  # The tag is pushed with this project's own token, minted for the job by
+  # OpenBao: whoever merged -- the review bot included -- need not be allowed
+  # to create the protected tag.
+  id_tokens:
+    YASRT_OPENBAO_ID_TOKEN:
+      aud: https://bao.mgmt.ole-hartwig.eu
+  variables:
+    YASRT_OPENBAO_ADDR: https://bao.mgmt.ole-hartwig.eu:8200
+    YASRT_OPENBAO_AUTH_MOUNT: jwt-gitlab
+    YASRT_OPENBAO_ROLE: ci-release
+    YASRT_OPENBAO_PUSH_TOKEN_PATH: gitlab/token/release/$CI_PROJECT_ID
   script:
     - '[ "$RELEASE_STATUS" = "release" ] || { echo "skip: ${RELEASE_STATUS:-unknown}"; exit 0; }'
     - command -v git >/dev/null || apk add --no-cache git

@@ -22,6 +22,15 @@ type Environment struct {
 	// release notes.
 	ProjectURL string
 	Token      string
+	// PushToken, when set, creates the tag, the release commit and the
+	// release in place of Token. On GitLab it is a project access token: the
+	// job token acts as whoever merged, and that person or bot need not be
+	// allowed to create protected tags. Everything else keeps using Token.
+	PushToken string
+	// Actor is who started the pipeline and PipelineURL its address; both go
+	// into the tag, because a push with PushToken belongs to a project bot.
+	Actor       string
+	PipelineURL string
 	// Branch is the branch being built, DefaultBranch the repository's own.
 	Branch        string
 	DefaultBranch string
@@ -51,6 +60,8 @@ func Detect(env Getenv) (Environment, bool) {
 			Token:         env("CI_JOB_TOKEN"),
 			Branch:        env("CI_COMMIT_BRANCH"),
 			DefaultBranch: env("CI_DEFAULT_BRANCH"),
+			Actor:         env("GITLAB_USER_LOGIN"),
+			PipelineURL:   env("CI_PIPELINE_URL"),
 		}, true
 	}
 

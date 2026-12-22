@@ -1,5 +1,43 @@
 # Changelog
 
+## [1.15.0](https://git.ole-hartwig.eu/yasrt/cli/compare/v1.14.10...v1.15.0) (2026-12-22)
+
+### :sparkles: Features
+
+* **release:** push with a project token read from OpenBao ([05a6ec3](https://git.ole-hartwig.eu/yasrt/cli/commit/05a6ec3c012a60e118448bf80fd7ec524a9f60da))
+
+### :bug: Fixes
+
+* **git:** push with the given token, not the runner's job token ([e8be3b1](https://git.ole-hartwig.eu/yasrt/cli/commit/e8be3b10305c79fa9056028ca25fa4c5fd77092f))
+
+### :repeat: Continuous Integrations
+
+* make security scanning a gate on this Tier A repository (I-804) ([071ad6f](https://git.ole-hartwig.eu/yasrt/cli/commit/071ad6f8999ca1de27536f53196f7e43760297c7))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to 9ea355d ([bec98a2](https://git.ole-hartwig.eu/yasrt/cli/commit/bec98a296dc6b618dcd8ccbb20e2099f2d99a63b))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to 258bc30 ([5a692df](https://git.ole-hartwig.eu/yasrt/cli/commit/5a692df97e8adf6d5c241c214b1f5ab99d03f2b5))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to 8b48d14 ([bbfcb1a](https://git.ole-hartwig.eu/yasrt/cli/commit/bbfcb1a03698dbf67d0ef9be6794e44a21264ff0))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to 6153110 ([99f4ae8](https://git.ole-hartwig.eu/yasrt/cli/commit/99f4ae83a338c74b9269cc7402d14b8a7751cfc2))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to 0b2f810 ([d4ebfdd](https://git.ole-hartwig.eu/yasrt/cli/commit/d4ebfdd841cd394c60eaa881d231be36bd6ad563))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to f0d677a ([f2fd343](https://git.ole-hartwig.eu/yasrt/cli/commit/f2fd343c4a262273e37b430ea1f0ebc76fdeaf0e))
+* GitHub tokens for mirror and release from OpenBao ([e37a646](https://git.ole-hartwig.eu/yasrt/cli/commit/e37a646ee35f1ffb8a60bb3b82137850d8970f25))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to 87a3c8f ([2cc89cb](https://git.ole-hartwig.eu/yasrt/cli/commit/2cc89cba5b49fd9dc5c72184042257fc18af140a))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to 77c2746 ([c4197d1](https://git.ole-hartwig.eu/yasrt/cli/commit/c4197d14ac48dc44a839a854808b239831e87627))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to 1174999 ([1b23068](https://git.ole-hartwig.eu/yasrt/cli/commit/1b23068e514b67dc417ee66603995d169db21051))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to bc7e179 ([a90f009](https://git.ole-hartwig.eu/yasrt/cli/commit/a90f0096cdd37698e37338140e1e748dd2b3cace))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to 1d3dfb9 ([081ee6e](https://git.ole-hartwig.eu/yasrt/cli/commit/081ee6e711a36ccd60fdc4699434d9aa324f5442))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to a711e3f ([2409f98](https://git.ole-hartwig.eu/yasrt/cli/commit/2409f98d128b8e82f94e1ea82f37717aef99352e))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to d00846a ([c68b4dc](https://git.ole-hartwig.eu/yasrt/cli/commit/c68b4dcf57afd76be136f9f2ac931a66cfdf8c81))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to 0162b45 ([b1b5b65](https://git.ole-hartwig.eu/yasrt/cli/commit/b1b5b6506c232dce333ce13f0de8dbd9cc590c55))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to b94eabe ([0b82536](https://git.ole-hartwig.eu/yasrt/cli/commit/0b82536c8ff98378478d2dba5656fdd38a057b80))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to c7d05cb ([c2fb22a](https://git.ole-hartwig.eu/yasrt/cli/commit/c2fb22ac6c3ac5a3a7519cc341add221f4d04272))
+
+### :repeat: Chores
+
+* **deps:** update dependency registry.ole-hartwig.eu/devops/images/franken-php/ci to v3.4.145-8.5 ([837d6c2](https://git.ole-hartwig.eu/yasrt/cli/commit/837d6c2f7ce993b78dc7dd8341e4f7a389383ca4))
+* **deps:** update lefthook hook images ([582e8e4](https://git.ole-hartwig.eu/yasrt/cli/commit/582e8e41fd458a4d4738700567fc4ec1474ae167))
+* **deps:** update lefthook hook images ([c58cccd](https://git.ole-hartwig.eu/yasrt/cli/commit/c58cccd6db465e3a02b2c0bca7fbfe4231133976))
+* **deps:** update dependency golang.org/x/vuln to v1.11.0 ([f615386](https://git.ole-hartwig.eu/yasrt/cli/commit/f615386e5caafc78755c4bca46b1448a0e17b4c5))
+
 ## [1.14.10](https://git.ole-hartwig.eu/yasrt/cli/compare/v1.14.9...v1.14.10) (2026-12-10)
 
 ### :bug: Fixes

@@ -197,8 +197,8 @@ func probePushPermission(repo *git.Repo, remote string, kind forge.Kind, token s
 			repo.AddSecret(rest[:i])
 			rest = rest[i+1:]
 		}
-		url = "https://" + rest
-		repo.UseCredential(forge.PushCredential(kind, token))
+		user, password := forge.PushCredential(kind, token)
+		url = repo.UseCredential("https://"+rest, user, password)
 	}
 
 	head, err := repo.HeadSHA()

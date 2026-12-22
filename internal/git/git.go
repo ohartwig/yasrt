@@ -46,7 +46,7 @@ type Repo struct {
 	// credential helper that reads them from the child's environment. Never
 	// through the URL or the argument list: those are visible to every
 	// process in the container, the environment only to the same user.
-	credUser, credToken string
+	credRemote, credUser, credToken string
 	// extraEnv is added to every git command -- for GNUPGHOME, so that git's
 	// own gpg child looks in the same private keyring this run imported into.
 	extraEnv []string
@@ -69,13 +69,21 @@ const (
 // the machine's user cannot be picked instead.
 const credentialHelper = "!f() { echo \"username=$" + credUserEnv + "\"; echo \"password=$" + credTokenEnv + "\"; }; f"
 
-// UseCredential makes every following git command authenticate over HTTPS
-// with user and token. The token is registered as a secret as well.
-func (r *Repo) UseCredential(user, token string) {
-	r.credUser, r.credToken = user, token
+// UseCredential makes every following git command authenticate with user and
+// token, and returns the form of remote, an HTTPS URL without credentials,
+// for which that holds. The token is registered as a secret as well.
+//
+// GitLab's runner rewrites the host, and the repository's own URL, to one
+// with the job token in it (url.<with token>.insteadOf), and credentials in a
+// URL win over any helper. git applies the longest matching rule, so the
+// returned URL is one character longer than the repository's, which git
+// strips again, and run rewrites it to itself.
+func (r *Repo) UseCredential(remote, user, token string) string {
+	r.credRemote, r.credUser, r.credToken = strings.TrimRight(remote, "/")+"/", user, token
 	if token != "" {
 		r.AddSecret(token)
 	}
+	return r.credRemote
 }
 
 // Open verifies that dir is inside a work tree and returns its root.
@@ -152,6 +160,7 @@ func (r *Repo) runFull(args ...string) (string, string, error) {
 		args = append([]string{
 			"-c", "credential.helper=",
 			"-c", "credential.helper=" + credentialHelper,
+			"-c", "url." + r.credRemote + ".insteadOf=" + r.credRemote,
 		}, args...)
 		env = append(env, credUserEnv+"="+r.credUser, credTokenEnv+"="+r.credToken)
 	}

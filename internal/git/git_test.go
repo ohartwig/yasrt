@@ -4,6 +4,8 @@
 package git_test
 
 import (
+	"net/http"
+	"net/http/httptest"
 	"slices"
 	"strings"
 	"testing"
@@ -369,7 +371,7 @@ func TestCredentialTravelsThroughTheEnvironmentOnly(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	r.UseCredential("gitlab-ci-token", "s3cret-token")
+	r.UseCredential("https://127.0.0.1:1/nowhere.git", "gitlab-ci-token", "s3cret-token")
 
 	// A local remote needs no credential, but the helper is still configured
 	// and must not break the command; and the token must be masked.
@@ -386,5 +388,46 @@ func TestCredentialTravelsThroughTheEnvironmentOnly(t *testing.T) {
 	}
 	if got := r.Mask("password=s3cret-token"); strings.Contains(got, "s3cret-token") {
 		t.Errorf("token not masked: %q", got)
+	}
+}
+
+// GitLab's runner configures url.https://gitlab-ci-token:<job token>@host/
+// .insteadOf https://host/. Without a rule of its own every push went out with
+// the job token, whatever UseCredential said (yasrt/cli v1.15.0, 2026-12-22).
+func TestCredentialWinsOverTheRunnersRewrite(t *testing.T) {
+	var users, paths []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		paths = append(paths, r.URL.Path)
+		user, password, ok := r.BasicAuth()
+		if ok {
+			users = append(users, user+":"+password)
+			w.WriteHeader(http.StatusForbidden)
+			return
+		}
+		w.Header().Set("WWW-Authenticate", `Basic realm="git"`)
+		w.WriteHeader(http.StatusUnauthorized)
+	}))
+	t.Cleanup(srv.Close)
+
+	tr := testrepo.New(t)
+	tr.CommitFile("a", "1", "feat: a")
+	remote := srv.URL + "/group/project.git"
+	// For the host, and for the repository itself.
+	for _, u := range []string{srv.URL + "/", remote} {
+		tr.Git("config", "url."+strings.Replace(u, "://", "://gitlab-ci-token:job-token@", 1)+".insteadOf", u)
+	}
+	r, err := git.Open(tr.Dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	push := r.UseCredential(remote, "gitlab-ci-token", "project-token")
+	if err := r.Push(push, "HEAD:refs/heads/main"); err == nil {
+		t.Fatal("the server refuses every push")
+	}
+	if want := "gitlab-ci-token:project-token"; len(users) == 0 || slices.ContainsFunc(users, func(u string) bool { return u != want }) {
+		t.Errorf("authenticated as %q, want only the project token", users)
+	}
+	if paths[0] != "/group/project.git/info/refs" {
+		t.Errorf("asked for %q", paths[0])
 	}
 }

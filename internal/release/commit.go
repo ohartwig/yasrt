@@ -157,7 +157,8 @@ func pushURL(repo *git.Repo, o *Options) (string, error) {
 		rest = rest[i+1:]
 	}
 	if token := cmp.Or(o.PushToken, o.Token); token != "" {
-		repo.UseCredential(forge.PushCredential(o.forgeKind(), token))
+		user, password := forge.PushCredential(o.forgeKind(), token)
+		return repo.UseCredential("https://"+rest, user, password), nil
 	}
 	return "https://" + rest, nil
 }

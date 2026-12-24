@@ -36,7 +36,7 @@ the only required credential.
 ## 2. What the estate actually looks like
 
 The specification was drafted from memory of the old system. Exploration of the working copies under
-`/Volumes/Samsung_X5/Projects` corrected it in ten places. These findings drive the phases below.
+the local projects directory corrected it in ten places. These findings drive the phases below.
 
 ### 2.1 The component being replaced
 
@@ -141,7 +141,7 @@ decision D3 below drops the client library.
 
 ### 2.11 What the handbook requires
 
-From `gitlab-profile` (the OKF handbook / IGS bundle):
+From the handbook (the OKF handbook / IGS bundle):
 
 - **English** for everything an engineer reads — identifiers, comments, commits, branches, MR text,
   documentation (`engineering/code-quality.md`, `igs/security/secure-development.md`).

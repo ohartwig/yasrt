@@ -18,11 +18,11 @@ review is done.**
 - Three merge requests open and waiting on review:
   - `release-tools!203` — the `yasrt` and `yasrt-preview` templates (additive)
   - `release-tools!204` — the three publish templates survive the migration
-  - `gitlab-profile!482` — the handbook transition, DCS-26, I-081
+  - `handbook!482` — the handbook transition, DCS-26, I-081
 
 **Merged and released**: `release-tools` 1.18.0 (the templates), 1.18.1 (the
 publish templates surviving migration), 1.18.2 (the entrypoint fix the pilot
-found). `gitlab-profile!482` was merged by `koh-review-agent` on auto-merge.
+found). `handbook!482` was merged by `koh-review-agent` on auto-merge.
 
 **The pilot ran on `yasrt/cli` itself** and is recorded in `plan.md` §6a.
 
@@ -256,7 +256,7 @@ digest it produces. Two candidate designs are in `plan.md` risk R8.
 - [x] **T-111** **Resolve R1 before the first pilot release**: decide whether the protected-tag rule is
       widened or a Maintainer identity stays in the loop, and record the decision in the handbook.
       *Done when:* `yasrt check` reports a green push and tag permission in a pilot repo.
-      *2026-09-14:* resolved as the identity invariant in `release-management.md` (merge level ≥ tag level, `yasrt check`) — gitlab-profile!505.
+      *2026-09-14:* resolved as the identity invariant in `release-management.md` (merge level ≥ tag level, `yasrt check`) — handbook!505.
 - [x] **T-112** Per pilot repo: enable "Allow Git push requests to the repository", add `.yasrt.yaml`,
       swap the template, delete `GITLAB_TOKEN` — all in one MR (R5).
       *Done when:* the repo releases through YASRT and the old variables are gone.
@@ -276,7 +276,7 @@ digest it produces. Two candidate designs are in `plan.md` risk R8.
 - [x] **T-122** Replace `RENOVATE_TRIGGER_TOKEN` with `after_release.triggers` using `JOB-TOKEN`.
       *Done when:* the token is deleted and fast-lane Renovate pipelines still fire.
       *2026-09-14:* done — `trigger-renovate` on the yasrt component uses the job token; the trigger token is no longer read anywhere. The variable can be deleted from the groups.
-- [x] **T-123** Handbook updated in `gitlab-profile!482` — the transition section in
+- [x] **T-123** Handbook updated in `handbook!482` — the transition section in
       `release-management.md` (with the identity invariant), DCS-26, I-081, and the job
       catalogue. The remaining pages cross-reference those rather than restating them.
       Original list:
@@ -286,7 +286,7 @@ digest it produces. Two candidate designs are in `plan.md` risk R8.
       `igs/security/supply-chain-security.md`, `engineering/new-tenant-website.md`,
       `engineering/decisions/golden-images-on-wolfi.md`.
       *Done when:* no page describes semantic-release as the current mechanism.
-      *2026-09-14:* done — gitlab-profile!505: no page describes semantic-release as the current mechanism.
+      *2026-09-14:* done — handbook!505: no page describes semantic-release as the current mechanism.
 - [x] **T-124** Mark the `semantic-release` template deprecated with a pointer to the replacement.
       *Done when:* the deprecation is visible in the template README and the catalogue.
       *2026-09-14:* moot — the template was removed outright (T-194), which is louder than a deprecation note.
@@ -395,7 +395,7 @@ digest it produces. Two candidate designs are in `plan.md` risk R8.
       2.6.x carries the switch in every releasing flavour; the shadow leaves with each swap.
 - [x] **T-188** Found by s3mail's first release: its macOS signing job cannot assume the
       code-signing role on a branch pipeline — the OIDC trust is scoped to `ref_type:tag` on
-      purpose (`koh-infra`). yasrt 1.9.0 expands `${tag}` in a trigger's `project` and `ref`,
+      purpose (the infrastructure code). yasrt 1.9.0 expands `${tag}` in a trigger's `project` and `ref`,
       release-tools 1.25.0 wraps that as `tag-pipeline: 'true'` (the release triggers the own
       project on the tag it cut, the tag-gated jobs run unchanged) and adds `non-release-paths`
       and `trigger-renovate`; s3mail, `wolfi-packages` and the four tag-publishing flavours

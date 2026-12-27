@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.15.1](https://git.ole-hartwig.eu/yasrt/cli/compare/v1.15.0...v1.15.1) (2026-12-27)
+
+### :bug: Fixes
+
+* **deps:** update module github.com/bmatcuk/doublestar/v4 to v4.10.8 ([ba64d19](https://git.ole-hartwig.eu/yasrt/cli/commit/ba64d19aa6275f69bd296594f972c2f4119d7879))
+
+### :memo: Documentation
+
+* use neutral references in the design notes ([960bc7f](https://git.ole-hartwig.eu/yasrt/cli/commit/960bc7feb487cdf6c2bcd03d28c7ca6fe3b86451))
+
+### :repeat: Continuous Integrations
+
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to 8bae18a ([928ab2a](https://git.ole-hartwig.eu/yasrt/cli/commit/928ab2a237f5aa75dd42eba1b963e4c10cbb2f92))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to e8a18d3 ([1d0c733](https://git.ole-hartwig.eu/yasrt/cli/commit/1d0c7333557674d09b930e1c0c5dd72816b2ae22))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to 02567e2 ([475cad4](https://git.ole-hartwig.eu/yasrt/cli/commit/475cad45b1d9ff0a12f75f3b4ed6b7d8a635b365))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to b1e4981 ([dd522b0](https://git.ole-hartwig.eu/yasrt/cli/commit/dd522b051d7822532925a25f60d4194169592e03))
+* **deps:** update registry.ole-hartwig.eu/devops/images/python:3.14 docker digest to 1582b5f ([b316467](https://git.ole-hartwig.eu/yasrt/cli/commit/b316467b75e92ad5fd353826e7dd40a924f7dfd5))
+* **deps:** update registry.ole-hartwig.eu/devops/images/curl:8.21 docker digest to ab59469 ([0688db7](https://git.ole-hartwig.eu/yasrt/cli/commit/0688db747127b232b640483c4be8d3f24a728f8d))
+
 ## [1.15.0](https://git.ole-hartwig.eu/yasrt/cli/compare/v1.14.10...v1.15.0) (2026-12-22)
 
 ### :sparkles: Features

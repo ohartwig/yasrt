@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.15.2](https://git.ole-hartwig.eu/yasrt/cli/compare/v1.15.1...v1.15.2) (2026-12-28)
+
+### :bug: Fixes
+
+* **deps:** update module github.com/bmatcuk/doublestar/v4 to v4.10.9 ([04bbf4f](https://git.ole-hartwig.eu/yasrt/cli/commit/04bbf4f45e942e6182d733b295ea36e8dd9dda6b))
+
+### :repeat: Chores
+
+* **deps:** update dependency registry.ole-hartwig.eu/devops/images/franken-php/ci to v3.5.18-8.5 ([faacd7e](https://git.ole-hartwig.eu/yasrt/cli/commit/faacd7e55a88aa452f4e33020fc4fa83b7f1859f))
+* **deps:** update lefthook hook images ([54e3c81](https://git.ole-hartwig.eu/yasrt/cli/commit/54e3c817abf38ffff6033ee40d8dd29087de05b4))
+
 ## [1.15.1](https://git.ole-hartwig.eu/yasrt/cli/compare/v1.15.0...v1.15.1) (2026-12-27)
 
 ### :bug: Fixes

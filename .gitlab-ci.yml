@@ -326,7 +326,7 @@ release:
 test:contrib:
   stage: test
   # pinup: datasource=docker depName=registry.ole-hartwig.eu/devops/images/python
-  image: registry.ole-hartwig.eu/devops/images/python:3.14@sha256:dc194dc4d25074af0ee1ac989e0fa56d5f9921bd4b6a854b9c7cb65cccfd72c3
+  image: registry.ole-hartwig.eu/devops/images/python:3.14@sha256:4e33ee6587013716954870f80572204adbd471df86119a207d4e1323067f366c
   needs: []
   script:
     - python3 -m unittest discover -s contrib -v
